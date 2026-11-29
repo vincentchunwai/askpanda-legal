@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>私隱政策 — 問熊 AskPanda</title>
+  <meta name="description" content="Privacy policy for the iOS app 問熊 (AskPanda).">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="../">問 熊<span>AskPanda</span></a>
+      <nav class="crumbs" aria-label="Documents">
+        <a href="../privacy/">私隱政策 / Privacy</a>
+        <a href="../terms/">使用條款 / Terms</a>
+      </nav>
+    </header>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="zh" aria-pressed="true">繁體中文</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+  </div>
+
+    <article class="lang-zh" lang="zh-Hant">
+      <p class="lang-label">繁體中文</p>
+      <h1>私隱政策</h1>
+      <p class="meta">問熊（AskPanda），iOS 應用，Bundle ID：com.vincentchunwai.zhiming。<br>
+      營運者：Vincent Cheung（Apple 開發者團隊名稱：Chun Wai Cheung），香港個人開發者。<br>
+      生效日期：2026年11月29日（香港）。</p>
+      <p>本政策說明問熊實際上如何處理資料。應用可在完全不登入的情況下使用。設定中的帳號登入是可選功能；一旦你選擇登入，下述帳號條款才會適用。</p>
+      <nav class="toc" aria-label="目錄">
+        <strong>目錄</strong>
+        <ol>
+          <li><a href="#zh-who">營運者</a></li>
+          <li><a href="#zh-on-device">留在你裝置上的資料</a></li>
+          <li><a href="#zh-keys">你自行提供的 API 金鑰</a></li>
+          <li><a href="#zh-ai">何時會把內容傳出裝置</a></li>
+          <li><a href="#zh-location">位置、天氣與時地起卦</a></li>
+          <li><a href="#zh-account">可選帳號</a></li>
+          <li><a href="#zh-notifications">本機通知與分享</a></li>
+          <li><a href="#zh-not">本應用不做的事</a></li>
+          <li><a href="#zh-deletion">刪除帳號與本機資料</a></li>
+          <li><a href="#zh-children">兒童</a></li>
+          <li><a href="#zh-rights">保存、傳輸與你的權利</a></li>
+          <li><a href="#zh-contact">變更與聯絡</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="zh-who">1. 營運者</h2>
+      <p>問熊由香港個人開發者 Vincent Cheung 營運（在 App Store 上的開發者團隊名稱為 Chun Wai Cheung）。如需查詢本政策、行使個人資料權利，或提出刪除帳號以外的資料請求，請電郵至 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。</p>
+
+      <h2 id="zh-on-device">2. 留在你裝置上的資料</h2>
+      <p>起卦（三錢法、大衍筮法，以及時地起卦的推算）在裝置上完成。日記、準確度記錄與大多數設定也留在本機，不因登入而同步到營運者的伺服器。</p>
+      <p>本機可能保存的資料包括：</p>
+      <ul>
+        <li><strong>日記（SwiftData，僅此裝置）</strong>：你的問題、起卦時間與筮法、本卦／之卦等卦象資料、傳統經文摘錄、AI 解讀全文、可核對結果與事後標記、點題心情與卦記事、追問對話，以及你選擇加入追問的過往日記參照。</li>
+        <li><strong>設定 → 個人資料</strong>：可選的性別、生日與出生時辰。只存在此裝置，不必登入。用於調整「今日一卦」解讀與宜忌的用字，不會改已鎖定的今日卦象。</li>
+        <li><strong>今日一卦鎖定、反思、提醒偏好</strong>，以及模型 slug 等非機密偏好（UserDefaults）。</li>
+        <li><strong>問卦表單的可略過欄位</strong>（例如年齡、性別、補充說明，以及時地／梅花方法可能詢問的物數、方位、顏色、夢象等）：僅為當次起卦暫存在記憶體。空白即略過，不會阻擋開始起卦。若你有填寫，可能隨該次解讀提示送出（見第 4 節）；日記並沒有為這些欄位另設雲端或長期欄位。</li>
+      </ul>
+      <p>你可在應用內刪除單則日記、清除個人資料欄位、清除 API 金鑰，或關閉提醒。卸載應用通常會一併移除本機日記與金鑰，但這取決於 iOS 如何處理該裝置上的資料。</p>
+
+      <h2 id="zh-keys">3. 你自行提供的 API 金鑰</h2>
+      <p>AI 解讀與新聞連接器採「自備金鑰」（BYOK），並非由問熊代管金鑰：</p>
+      <ul>
+        <li><strong>OpenRouter</strong> 金鑰：可在設定中貼上並儲存至本機 Keychain（僅此裝置、首次解鎖後可取用）。沒有金鑰時，起卦與日記仍可使用，解讀改為本機模擬佔位，不會呼叫 OpenRouter。</li>
+        <li><strong>Tavily</strong> 金鑰（可選）：同樣只存於本機 Keychain。僅在該次情境計畫要求新聞、且你已儲存金鑰時使用。沒有金鑰則新聞連接器不會成功呼叫。</li>
+      </ul>
+      <p>金鑰不會寫入 UserDefaults、不會寫入應用日誌，也不會上傳到問熊的伺服器。模型名稱不是機密，只存在本機偏好中。</p>
+
+      <h2 id="zh-ai">4. 何時會把內容傳出裝置</h2>
+      <p>當你已儲存 OpenRouter 金鑰，並進行需要模型的步驟時，應用會向 <code>https://openrouter.ai/api/v1/chat/completions</code> 發送請求（使用你的金鑰）。這可能包括：</p>
+      <ul>
+        <li><strong>情境規劃</strong>：你的問題，以及可用能力清單，用以決定該次起卦要不要詢問補充欄位、讀取裝置時間或位置、或取用外部來源。</li>
+        <li><strong>AI 解讀</strong>（你開始解讀或今日一卦解讀時）：你的問題、已在裝置上起定的卦象與相關經文、已收集且納入該次解讀的情境事實，以及（若屬今日一卦且你已填寫個人資料）性別、生日與時辰，供用字調整。若該次有使用位置，提示中可能包含大致經緯度，即使結果畫面只顯示「使用了大致位置」。</li>
+        <li><strong>追問此卦</strong>：原問題、已定卦象、原解讀與追問對話。過往日記只在你明確選入該則時才會送出，不會自動加入全部日記。心情或卦記事也只有在你選擇帶入時才送出。</li>
+      </ul>
+      <p>OpenRouter 可能把提示轉送給你所選的模型供應商（你可在設定更改模型 slug；應用有一個預設模型）。那些供應商會按其自身政策處理內容。問熊營運者看不到你的金鑰，也不代管一個公用的 OpenRouter 金鑰。</p>
+      <p>當情境計畫要求新聞、且你已儲存 Tavily 金鑰時，應用會把<strong>該次問題原文</strong>以搜尋查詢形式 POST 至 <code>https://api.tavily.com/search</code>（主題為 news）。</p>
+      <p>目前應用內的行情連接器預設未設定，不會向行情供應商發送請求。若日後啟用，本政策會更新。</p>
+
+      <h2 id="zh-location">5. 位置、天氣與時地起卦</h2>
+      <p>應用只在該次起卦的情境計畫列明需要 <code>device.location</code> 時，才請求「使用期間」定位授權。精確度約為公里級。沒有被要求時，不會為了天氣或其他原因另行跳出定位提示。</p>
+      <p>若你授權並成功取得位置：</p>
+      <ul>
+        <li>可在裝置上供時地起卦／梅花方法作為推算輸入（僅當所選方法需要位置時）；</li>
+        <li>若計畫同時要求天氣，大致經緯度會發送至 Open-Meteo（<code>https://api.open-meteo.com/v1/forecast</code>），該服務不需 API 金鑰；</li>
+        <li>如第 4 節所述，大致座標也可能納入隨後送往 OpenRouter 的解讀提示。</li>
+      </ul>
+      <p>若你拒絕或無法取得定位，應用會以可見方式略過位置或（在需要位置作為起卦種子的時地方法上）後備為年月日時占，而不會悄悄改成三錢法或大衍。裝置日期與時間只在計畫要求時於本機讀取，無需系統定位提示。</p>
+
+      <h2 id="zh-account">6. 可選帳號</h2>
+      <p>登入位於「設定 → 帳號」，不是使用起卦、日記或本機金鑰的前提。你一旦選擇建立或登入帳號（在帳號服務已接上之後），可能使用：</p>
+      <ul>
+        <li>電郵與密碼（可能需要驗證電郵；也可要求重設密碼電郵）；</li>
+        <li>Google 登入；</li>
+        <li>透過 Apple 登入（當此選項在應用中提供時）。若你使用「隱藏我的電郵」，帳號可能只顯示 Apple 的私人轉發地址。</li>
+      </ul>
+      <p>帳號身份由託管的 Supabase Auth 處理。Supabase 可能保存使用者識別碼、電郵（或私人轉發地址）、電郵帳號的密碼雜湊、登入供應商紀錄，以及工作階段所需資料。Google 或 Apple 會按其登入流程處理你向他們授權的資料；應用再以識別權杖向 Supabase 建立工作階段。裝置上的登入工作階段存放於 Keychain。</p>
+      <p>可選帳號在目前產品規劃中用於身份，不會用來把日記、個人資料或 API 金鑰同步到雲端。</p>
+
+      <h2 id="zh-notifications">7. 本機通知與分享</h2>
+      <p>「今日一卦」每日提醒預設關閉。系統通知權限只在你選擇開啟後才會請求。提醒是裝置上的本機通知，不是遠端推播；預設時間為香港時間 08:00，內容例如「今日一卦已備：卦名。」可隨時在設定關閉。不會標為時間敏感，也不會用紅點催促。</p>
+      <p>分享會開啟系統分享表，內容是一張公開的經文卡片圖像（卦名、卦辭、日期與筮法說明）。卡片刻意不含你的問題、日記筆記或 AI 解讀。應用本身只把圖像交給系統分享表；若你選擇傳送到訊息、郵件或其他服務，該目的地會依其自身條款處理圖像。除非你在系統表中選擇「儲存圖像」，否則應用不請求相簿權限。</p>
+
+      <h2 id="zh-not">8. 本應用不做的事</h2>
+      <ul>
+        <li>不內建分析、廣告、跨應用追蹤或營運者自己的崩潰回報工具。</li>
+        <li>不把日記同步到雲端，也不提供營運者代管的 OpenRouter 金鑰。</li>
+        <li>帳號刪除或登出都不會在目前版本中清除本機日記或你自行保存的金鑰（見第 9 節）。</li>
+        <li>本政策所描述的範圍不包括應用內購或訂閱，因為目前產品沒有這些功能。</li>
+      </ul>
+      <p>iOS 或你安裝的其他 App 可能依你在系統設定中的選擇，另行處理診斷或分享；那不是問熊自行加入的追蹤。</p>
+
+      <h2 id="zh-deletion">9. 刪除帳號與本機資料</h2>
+      <p>若你已登入，可在「設定 → 帳號」登出，或要求刪除帳號。刪除帳號會以你的登入權杖呼叫受保護的 <code>delete-account</code> 功能，刪除該帳號紀錄，然後在本機登出。這不會清除此裝置上的日記、個人資料、提醒偏好，或你存在 Keychain 的 API 金鑰。應用在確認時會說明：刪的是帳號紀錄，本機日記仍留在此裝置。</p>
+      <p>若要同時移除本機內容，請在應用內刪除日記或金鑰，或卸載應用。若帳號刪除功能尚未可用，應用會顯示明確錯誤，而不會假裝已刪除。</p>
+
+      <h2 id="zh-children">10. 兒童</h2>
+      <p>問熊並非以兒童為對象，也沒有為兒童設計的體驗。我們不會故意收集 13 歲以下兒童的個人資料。若你認為我們持有此類資料，請聯絡 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>，我們會刪除帳號側可控制的資料。</p>
+
+      <h2 id="zh-rights">11. 保存、傳輸與你的權利</h2>
+      <p>本機日記與設定會留在裝置上，直到你刪除或卸載。帳號資料在你刪除帳號或依請求刪除前，由 Supabase 代表營運者保存。傳出裝置的內容（例如送交 OpenRouter、Tavily、Open-Meteo、Google、Apple 或 Supabase 的資料）可能在香港以外處理，並受該等供應商的政策約束。</p>
+      <p>你可要求查閱或更正我們所持有的帳號資料、要求刪除帳號，或就本政策提問。請電郵 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。本機日記由你在裝置上直接管理。香港《個人資料（私隱）條例》適用於營運者作為資料使用者的情況；本文件是產品說明，並非法律意見。</p>
+
+      <h2 id="zh-contact">12. 變更與聯絡</h2>
+      <p>若資料處理方式有實質變更，我們會更新本頁並修改生效日期。繼續使用應用即表示你知悉更新後的政策。聯絡：<a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。</p>
+    </article>
+
+    <article class="lang-en" lang="en">
+      <p class="lang-label">English</p>
+      <h1>Privacy Policy</h1>
+      <p class="meta">問熊 (AskPanda), an iOS app, bundle ID com.vincentchunwai.zhiming.<br>
+      Operator: Vincent Cheung (Apple team name: Chun Wai Cheung), an individual developer in Hong Kong.<br>
+      Effective date: 29 November 2026 (Hong Kong).</p>
+      <p>This policy describes how AskPanda actually handles information. The app works fully without signing in. Account sign-in in Settings is optional; the account practices below apply once you choose to sign in.</p>
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#en-who">Who operates the app</a></li>
+          <li><a href="#en-on-device">Information that stays on your device</a></li>
+          <li><a href="#en-keys">API keys you supply</a></li>
+          <li><a href="#en-ai">When content leaves the device</a></li>
+          <li><a href="#en-location">Location, weather, and time-and-place casts</a></li>
+          <li><a href="#en-account">Optional account</a></li>
+          <li><a href="#en-notifications">Local notifications and sharing</a></li>
+          <li><a href="#en-not">What the app does not do</a></li>
+          <li><a href="#en-deletion">Account deletion and local data</a></li>
+          <li><a href="#en-children">Children</a></li>
+          <li><a href="#en-rights">Retention, transfers, and your rights</a></li>
+          <li><a href="#en-contact">Changes and contact</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="en-who">1. Who operates the app</h2>
+      <p>AskPanda is operated by Vincent Cheung, an individual developer in Hong Kong (Apple developer team name: Chun Wai Cheung). For questions about this policy, requests about personal data, or account issues that you cannot complete in the app, email <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>.</p>
+
+      <h2 id="en-on-device">2. Information that stays on your device</h2>
+      <p>Hexagram casting (three-coin, yarrow, and the calculation for time-and-place methods) happens on your device. Your journal, accuracy records, and most settings stay on the device. They are not synced to the operator’s servers when you sign in.</p>
+      <p>Information that may be stored locally includes:</p>
+      <ul>
+        <li><strong>Journal (SwiftData, this device only)</strong>: your question, cast time and method, hexagram data, excerpts of traditional text, the AI interpretation, checkable outcomes and later marks, optional feeling labels and journal notes, follow-up conversation, and references to past journal rows you choose to include in a follow-up.</li>
+        <li><strong>Settings → Profile</strong>: optional gender, birthday, and birth time. These stay on this device and do not require an account. They may adjust the wording of today’s hexagram note and its “attend / ease” lines. They do not change the locked hexagram for the day.</li>
+        <li><strong>Today’s hexagram lock, reflection, and reminder preferences</strong>, plus non-secret preferences such as the model slug (UserDefaults).</li>
+        <li><strong>Skippable ask-form fields</strong> for a given reading (for example age, gender, a clarification note, and time-and-place inputs such as counts, direction, colour, or a dream image when the plan asks): held in memory for that cast. Leaving them blank skips them and does not block starting a cast. If you fill them in, they may be sent with that reading’s interpretation prompt (see section 4). The journal does not keep a separate cloud or long-term field for them.</li>
+      </ul>
+      <p>In the app you can delete a journal entry, clear profile fields, clear API keys, or turn reminders off. Uninstalling the app usually removes local journal data and keys, subject to how iOS manages data on that device.</p>
+
+      <h2 id="en-keys">3. API keys you supply</h2>
+      <p>AI interpretation and the news connector use bring-your-own keys. AskPanda does not host a shared key:</p>
+      <ul>
+        <li><strong>OpenRouter</strong> key: you may paste it in Settings and save it to the on-device Keychain (this device only, available after first unlock). Without a key, casting and the journal still work; interpretation uses a local mock and does not call OpenRouter.</li>
+        <li><strong>Tavily</strong> key (optional): also stored only in the on-device Keychain. It is used only when a context plan for that reading requests news and a key is saved. Without a key, the news connector cannot complete a live call.</li>
+      </ul>
+      <p>Keys are not written to UserDefaults, app logs, or any AskPanda server. The model name is not a secret and is stored as a local preference.</p>
+
+      <h2 id="en-ai">4. When content leaves the device</h2>
+      <p>If you have saved an OpenRouter key and you take a step that needs a model, the app sends a request to <code>https://openrouter.ai/api/v1/chat/completions</code> with your key. That may include:</p>
+      <ul>
+        <li><strong>Context planning</strong>: your question and the list of available capabilities, so the app can decide whether to ask optional fields, read the device clock or location, or fetch external context.</li>
+        <li><strong>AI interpretation</strong> (when a reading or today’s hexagram note is requested): your question, the already-fixed hexagram and related traditional text, gathered facts included for that reading, and — for today’s hexagram, if you have filled in a profile — gender, birthday, and birth time, for wording only. If location was collected for that reading, the prompt may include approximate coordinates, even though the result screen only says that an approximate location was used.</li>
+        <li><strong>Follow-up on a fixed hexagram</strong>: the original question, the fixed hexagram, the first interpretation, and the follow-up thread. Past journal rows are sent only when you explicitly include them. A feeling label or journal note is sent only if you choose to include it.</li>
+      </ul>
+      <p>OpenRouter may forward the prompt to the model provider you selected (you can change the model slug in Settings; the app ships with a default). Those providers handle the content under their own policies. The operator of AskPanda cannot see your key and does not host a shared OpenRouter key.</p>
+      <p>When a context plan requests news and you have saved a Tavily key, the app POSTs <strong>the question text unchanged</strong> as the search query to <code>https://api.tavily.com/search</code> (topic: news).</p>
+      <p>The in-app market-quote connector is unconfigured by default and does not send requests to a market data vendor. If that changes, this policy will be updated.</p>
+
+      <h2 id="en-location">5. Location, weather, and time-and-place casts</h2>
+      <p>The app requests When-In-Use location permission only if that reading’s context plan lists <code>device.location</code>. Accuracy is on the order of a kilometre. Weather alone does not trigger a location prompt if location was not planned.</p>
+      <p>If you grant permission and a fix is obtained:</p>
+      <ul>
+        <li>it may be used on-device as an input to a time-and-place / Meihua method when the selected method needs location;</li>
+        <li>if the plan also requests weather, approximate latitude and longitude are sent to Open-Meteo (<code>https://api.open-meteo.com/v1/forecast</code>), which does not use an API key;</li>
+        <li>as described in section 4, approximate coordinates may also be included in the later OpenRouter interpretation prompt.</li>
+      </ul>
+      <p>If you decline or no fix is available, the app visibly omits location or, for time-and-place methods that needed location as a hexagram seed, falls back to the classic year-month-day-hour formula. It does not silently switch to coins or yarrow. The device date and time are read locally when the plan asks for them, without a system location prompt.</p>
+
+      <h2 id="en-account">6. Optional account</h2>
+      <p>Sign-in lives in Settings → Account. It is not required for casting, the journal, or on-device API keys. Once you choose to create or sign in to an account (after account services are connected), you may use:</p>
+      <ul>
+        <li>email and password (email confirmation may be required; you may also request a password-reset email);</li>
+        <li>Google sign-in;</li>
+        <li>Sign in with Apple, when that option is offered in the app. If you use Hide My Email, the account may show only Apple’s private relay address.</li>
+      </ul>
+      <p>Account identity is handled by hosted Supabase Auth. Supabase may store a user identifier, an email address (or a private relay address), a password hash for email accounts, identity-provider records, and session material. Google or Apple process the information you authorise in their sign-in flow; the app then uses an identity token to create a Supabase session. The session on the device is stored in the Keychain.</p>
+      <p>In the current product plan, the optional account is for identity only. It does not sync your journal, profile, or API keys to the cloud.</p>
+
+      <h2 id="en-notifications">7. Local notifications and sharing</h2>
+      <p>The daily reminder for today’s hexagram is off by default. The app asks for system notification permission only after you opt in. These are local notifications on the device, not remote push. The default time is 08:00 Hong Kong time. The body is along the lines of “Today’s hexagram is ready: [name].” You can turn this off in Settings at any time. Reminders are not Time Sensitive and do not accumulate badge nags.</p>
+      <p>Sharing opens the system share sheet with a public scripture card image (hexagram name, judgment text, date, and method lines). The card is designed not to include your question, journal notes, or AI interpretation. The app only hands that image to the system sheet; if you send it to Messages, Mail, or another service, that destination handles the image under its own terms. The app does not request Photo Library access unless you choose Save Image in the system sheet.</p>
+
+      <h2 id="en-not">8. What the app does not do</h2>
+      <ul>
+        <li>It does not include built-in analytics, advertising, cross-app tracking, or an operator-run crash reporter.</li>
+        <li>It does not sync the journal to the cloud, and it does not use a hosted OpenRouter key.</li>
+        <li>Signing out or deleting the account does not, in the current version, wipe the local journal or keys you saved (see section 9).</li>
+        <li>This policy does not cover in-app purchases or subscriptions, because the product does not offer them.</li>
+      </ul>
+      <p>iOS or other apps you install may process diagnostics or shared items according to your system settings. That is not tracking added by AskPanda.</p>
+
+      <h2 id="en-deletion">9. Account deletion and local data</h2>
+      <p>If you are signed in, you can sign out or request account deletion in Settings → Account. Deletion calls a JWT-gated <code>delete-account</code> function, removes that account record, and then signs you out locally. It does not erase the journal, profile, reminder preferences, or API keys stored on this device. The in-app confirmation states that the account record is deleted and that the local journal remains on the device.</p>
+      <p>To remove local content as well, delete journal entries or keys in the app, or uninstall the app. If the deletion function is not yet available, the app shows a clear error rather than pretending the account was deleted.</p>
+
+      <h2 id="en-children">10. Children</h2>
+      <p>AskPanda is not directed at children and is not designed as a children’s experience. We do not knowingly collect personal data from children under 13. If you believe we have such information, contact <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a> and we will delete what we can control on the account side.</p>
+
+      <h2 id="en-rights">11. Retention, transfers, and your rights</h2>
+      <p>Local journal data and settings remain on the device until you delete them or uninstall the app. Account data is kept by Supabase on the operator’s behalf until you delete the account or we delete it on request. Information that leaves the device (for example content sent to OpenRouter, Tavily, Open-Meteo, Google, Apple, or Supabase) may be processed outside Hong Kong and is subject to those providers’ policies.</p>
+      <p>You may ask to access or correct account data we hold, request deletion of an account, or ask a question about this policy, at <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>. You manage the on-device journal directly in the app. The Hong Kong Personal Data (Privacy) Ordinance applies where the operator is a data user. This document describes the product; it is not legal advice.</p>
+
+      <h2 id="en-contact">12. Changes and contact</h2>
+      <p>If how information is handled changes in a material way, this page will be updated and the effective date will change. Continued use of the app means you are aware of the updated policy. Contact: <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>.</p>
+    </article>
+
+    <footer class="site">
+      <nav class="footer-nav">
+        <a href="../">Home</a>
+        <a href="../terms/">Terms of Use</a>
+      </nav>
+      <p>© 2026 Vincent Cheung</p>
+    </footer>
+  </div>
+  <script src="../lang.js"></script>
+</body>
+</html>
