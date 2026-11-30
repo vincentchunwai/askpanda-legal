@@ -27,19 +27,19 @@
       <p class="meta">問熊（AskPanda），iOS 應用，Bundle ID：com.vincentchunwai.zhiming。<br>
       營運者：Vincent Cheung（Apple 開發者團隊名稱：AskPanda team），香港個人開發者。<br>
       生效日期：2026年11月30日（香港）。</p>
-      <p>本政策說明問熊如何處理資料，包括應用正改為的雲端同步與託管模型。未登入時，你仍可完整使用起卦、閱讀經文，以及只存在本機的日記。登入位於「設定 → 帳號」，仍然可選。一旦你登入，下述同步會適用；即時 AI 解讀與追問亦需要已登入的帳號。</p>
+      <p>本政策說明問熊如何處理資料。預設是把資料留在裝置上。未登入時，你仍可起卦、閱讀經文，以及使用只存在本機的日記。登入位於「設定 → 帳號」，仍然可選。登入本身不會上傳日記、個人資料、今日一卦、追問或翌日反思。雲端同步是「設定 → 私隱」裡名為「雲端同步」的控制，預設關閉；只有你開啟它，第 6 節所述的上傳才會發生。AI 解讀仍使用你自行提供、並只存放在本機的 API 金鑰。</p>
       <nav class="toc" aria-label="目錄">
         <strong>目錄</strong>
         <ol>
           <li><a href="#zh-who">營運者</a></li>
-          <li><a href="#zh-on-device">本機資料，以及登入後可同步的資料</a></li>
-          <li><a href="#zh-keys">不收集使用者 API 金鑰</a></li>
-          <li><a href="#zh-ai">即時解讀與追問何時傳出裝置</a></li>
+          <li><a href="#zh-on-device">預設留在裝置上的資料</a></li>
+          <li><a href="#zh-keys">你自行提供的 API 金鑰</a></li>
+          <li><a href="#zh-ai">何時會把解讀內容傳出裝置</a></li>
           <li><a href="#zh-location">位置、天氣與時地起卦</a></li>
           <li><a href="#zh-account">可選帳號與雲端同步</a></li>
           <li><a href="#zh-notifications">本機通知與分享</a></li>
           <li><a href="#zh-not">本應用不做的事</a></li>
-          <li><a href="#zh-deletion">登出、刪除帳號與本機日記</a></li>
+          <li><a href="#zh-deletion">登出、關閉同步、刪除帳號與本機日記</a></li>
           <li><a href="#zh-children">兒童</a></li>
           <li><a href="#zh-rights">保存、傳輸與你的權利</a></li>
           <li><a href="#zh-contact">變更與聯絡</a></li>
@@ -49,85 +49,102 @@
       <h2 id="zh-who">1. 營運者</h2>
       <p>問熊由香港個人開發者 Vincent Cheung 營運（在 App Store 上的開發者團隊名稱為 AskPanda team）。如需查詢本政策、行使個人資料權利，或提出刪除帳號以外的資料請求，請電郵至 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。</p>
 
-      <h2 id="zh-on-device">2. 本機資料，以及登入後可同步的資料</h2>
-      <p>起卦（三錢法、大衍筮法，以及時地起卦的推算）在裝置上完成。卦象先在裝置上起定。</p>
-      <p>日記、個人資料、今日一卦鎖定與翌日反思會保存在本機。在你登入並同步之前，它們只在此裝置。你登入之後，這些項目可以上傳到營運者的 Supabase 專案（區域 ap-southeast-1，新加坡），供同一帳號在另一部裝置還原。已保留的追問回合屬於日記的一部分，登入後可一併上傳。</p>
-      <p>以下項目留在裝置上，不會因登入而上傳：未送出的草稿、提醒與通知偏好，以及登入工作階段權杖（存放於本機 Keychain）。</p>
+      <h2 id="zh-on-device">2. 預設留在裝置上的資料</h2>
+      <p>起卦（三錢法、大衍筮法，以及時地起卦的推算）在裝置上完成。卦象先在裝置上起定。日記、個人資料、今日一卦、追問、翌日反思與大多數設定，預設只留在本機。</p>
+      <p>登入本身不會把日記、個人資料、今日一卦、追問或翌日反思上傳到營運者的伺服器。這些資料要等你在「設定 → 私隱」開啟「雲端同步」之後，才會按第 6 節上傳到你的帳號。</p>
       <p>本機可能保存的資料包括：</p>
       <ul>
-        <li><strong>日記（本機為 SwiftData）</strong>：你的問題、起卦時間與筮法、本卦／之卦等卦象資料、傳統經文摘錄、AI 解讀全文、可核對結果與事後標記、點題心情與卦記事、已保留的追問對話，以及你選擇加入追問的過往日記參照。同步之前只在此裝置。登入後，已保存的日記可按上文上傳，供同一帳號在其他裝置還原。</li>
-        <li><strong>設定 → 個人資料</strong>：可選的性別、生日與出生時辰。未登入也可填寫，不必為了這三項而登入。登入後，這些欄位可隨帳號上傳到上述 Supabase 專案。它們用於調整「今日一卦」解讀與宜忌的用字，不會改已鎖定的今日卦象。</li>
-        <li><strong>今日一卦鎖定與翌日反思</strong>：同步之前留在本機；登入後可隨帳號上傳。提醒偏好只留在裝置上。</li>
-        <li><strong>問卦表單的可略過欄位</strong>（例如年齡、性別、補充說明，以及時地／梅花方法可能詢問的物數、方位、顏色、夢象等）：僅為當次起卦暫存在記憶體。空白即略過，不會阻擋開始起卦。若你有填寫並選擇納入該次解讀，可能隨解讀內容送出（見第 4 節）。日記沒有為這些欄位另設獨立的長期欄位。</li>
+        <li><strong>日記（本機為 SwiftData）</strong>：你的問題、起卦時間與筮法、本卦／之卦等卦象資料、傳統經文摘錄、AI 解讀全文、可核對結果與事後標記、點題心情與卦記事、追問對話，以及你選擇加入追問的過往日記參照。預設只在此裝置。你開啟雲端同步後，已保存的日記可按第 6 節上傳。</li>
+        <li><strong>設定 → 個人資料</strong>：可選的性別、生日與出生時辰。預設只在此裝置，不必登入。登入不會上傳這些欄位。你開啟雲端同步後，它們才會上傳到你的帳號。它們用於調整「今日一卦」解讀與宜忌的用字，不會改已鎖定的今日卦象。</li>
+        <li><strong>今日一卦鎖定與翌日反思</strong>：預設留在本機。你開啟雲端同步後，可按第 6 節上傳。提醒偏好與模型名稱只留在裝置上。</li>
+        <li><strong>問卦表單的可略過欄位</strong>（例如年齡、性別、補充說明，以及時地／梅花方法可能詢問的物數、方位、顏色、夢象等）：僅為當次起卦暫存在記憶體。空白即略過，不會阻擋開始起卦。若你有填寫，可能隨該次解讀提示送出（見第 4 節）。日記沒有為這些欄位另設獨立的長期欄位。尚未寫入一則日記的內容，不會因雲端同步而上傳。</li>
       </ul>
-      <p>你可在應用內刪除單則日記、清除個人資料欄位，或關閉提醒。卸載應用通常會一併移除本機日記，但這取決於 iOS 如何處理該裝置上的資料。登出與刪除帳號對本機日記和雲端副本的分別，見第 9 節。</p>
+      <p>你可在應用內刪除單則日記、清除個人資料欄位、清除 API 金鑰，或關閉提醒。卸載應用通常會一併移除本機日記與金鑰，但這取決於 iOS 如何處理該裝置上的資料。登出、關閉雲端同步與刪除帳號對本機日記和雲端副本的分別，見第 9 節。</p>
 
-      <h2 id="zh-keys">3. 不收集使用者 API 金鑰</h2>
-      <p>問熊不收集使用者的 API 金鑰。即時解讀與追問由應用代表營運者，透過營運者委聘的第三方模型供應商處理（見第 4 節）。</p>
-      <p>較早的版本或曾把 OpenRouter 或 Tavily 的金鑰只存放在此裝置的 Keychain。其後的版本不再向你索取 API 金鑰，並可從裝置刪除這些殘留項目。這些金鑰不會上傳到問熊的伺服器。</p>
-
-      <h2 id="zh-ai">4. 即時解讀與追問何時傳出裝置</h2>
-      <p>即時 AI 解讀（包括今日一卦的解讀）與追問需要已登入的帳號。未登入時，你仍可起卦、閱讀經文，並保存本機日記。若你要求解讀，應用會提示你登入。</p>
-      <p>在提供此功能的版本中，即時解讀與追問由應用代表營運者完成，透過營運者委聘的第三方模型供應商處理。本政策不點名尚未確定的供應商。卦象一律先在裝置上起定；送交模型的是已經起好的卦，模型不會另行起卦。</p>
-      <p>為完成該次解讀或追問，應用可能把下列內容送交該供應商。該處理可能在香港以外進行：</p>
+      <h2 id="zh-keys">3. 你自行提供的 API 金鑰</h2>
+      <p>AI 解讀與新聞連接器採「自備金鑰」（BYOK），並非由問熊代管金鑰。目前的應用仍會在設定中向你索取金鑰：</p>
       <ul>
-        <li>你的問題；</li>
-        <li>已在裝置上起定的卦象；</li>
-        <li>相關經文；</li>
-        <li>你為該次選擇納入的情境，以及用於調整用字的個人資料欄位（性別、生日、出生時辰，若你已填寫並納入）。你明確選入的補充說明、心情、卦記事或過往日記，亦只在你選擇帶入時送出。過往日記不會自動全部送出。</li>
+        <li><strong>OpenRouter</strong> 金鑰：可在設定中貼上並儲存至本機 Keychain（僅此裝置、首次解鎖後可取用）。沒有金鑰時，起卦與日記仍可使用，解讀改為本機模擬佔位，不會呼叫 OpenRouter。</li>
+        <li><strong>Tavily</strong> 金鑰（可選）：同樣只存於本機 Keychain。僅在該次情境計畫要求新聞、且你已儲存金鑰時使用。沒有金鑰則新聞連接器不會成功呼叫。</li>
       </ul>
-      <p>若該次有使用位置，送交模型的內容可能包含大致經緯度，即使結果畫面只顯示「使用了大致位置」（見第 5 節）。該供應商按其自身政策處理內容。</p>
-      <p>登入後上傳到 Supabase 的，是已保存的日記、個人資料、今日一卦鎖定與翌日反思。送交模型的，是該次解讀或追問所需的內容。</p>
+      <p>金鑰不會寫入 UserDefaults、不會寫入應用日誌，也不會上傳到問熊的伺服器。開啟雲端同步也不會上傳金鑰。模型名稱不是機密，只存在本機偏好中。</p>
+
+      <h2 id="zh-ai">4. 何時會把解讀內容傳出裝置</h2>
+      <p>當你已儲存 OpenRouter 金鑰，並進行需要模型的步驟時，應用會向 <code>https://openrouter.ai/api/v1/chat/completions</code> 發送請求（使用你的金鑰）。這可能包括：</p>
+      <ul>
+        <li><strong>情境規劃</strong>：你的問題，以及可用能力清單，用以決定該次起卦要不要詢問補充欄位、讀取裝置時間或位置、或取用外部來源。</li>
+        <li><strong>AI 解讀</strong>（你開始解讀或今日一卦解讀時）：你的問題、已在裝置上起定的卦象與相關經文、已收集且納入該次解讀的情境事實，以及（若屬今日一卦且你已填寫個人資料）性別、生日與時辰，供用字調整。若該次有使用位置，提示中可能包含大致經緯度，即使結果畫面只顯示「使用了大致位置」。</li>
+        <li><strong>追問此卦</strong>：原問題、已定卦象、原解讀與追問對話。過往日記只在你明確選入該則時才會送出，不會自動加入全部日記。心情或卦記事也只有在你選擇帶入時才送出。</li>
+      </ul>
+      <p>OpenRouter 可能把提示轉送給你所選的模型供應商（你可在設定更改模型 slug；應用有一個預設模型）。那些供應商會按其自身政策處理內容，處理可能在香港以外進行。問熊營運者看不到你的金鑰，也不代管一個公用的 OpenRouter 金鑰。卦象一律先在裝置上起定；送交模型的是已經起好的卦，模型不會另行起卦。</p>
+      <p>當情境計畫要求新聞、且你已儲存 Tavily 金鑰時，應用會把<strong>該次問題原文</strong>以搜尋查詢形式 POST 至 <code>https://api.tavily.com/search</code>（主題為 news）。</p>
+      <p>目前應用內的行情連接器預設未設定，不會向行情供應商發送請求。若日後啟用，本政策會更新。</p>
+      <p>把內容送交 OpenRouter 或 Tavily，是該次解讀或新聞查詢。這與雲端同步是兩件事。要求解讀不會開啟雲端同步。送交模型的是該次請求；已保存的日記等資料，要等你在「設定 → 私隱」開啟雲端同步，才會按第 6 節上傳到 askpanda 專案。</p>
 
       <h2 id="zh-location">5. 位置、天氣與時地起卦</h2>
-      <p>應用只在該次起卦的情境安排需要裝置位置時，才請求「使用期間」定位授權。精確度約為公里級。若情境安排沒有要求位置，不會為了天氣或其他原因另行跳出定位提示。</p>
+      <p>應用只在該次起卦的情境計畫列明需要 <code>device.location</code> 時，才請求「使用期間」定位授權。精確度約為公里級。沒有被要求時，不會為了天氣或其他原因另行跳出定位提示。</p>
       <p>若你授權並成功取得位置：</p>
       <ul>
         <li>可在裝置上供時地起卦／梅花方法作為推算輸入（僅當所選方法需要位置時）；</li>
-        <li>若該次同時需要天氣，大致經緯度會發送至 Open-Meteo（<code>https://api.open-meteo.com/v1/forecast</code>），該服務不需 API 金鑰；</li>
-        <li>如第 4 節所述，大致座標也可能納入隨後送交託管模型的解讀內容。</li>
+        <li>若計畫同時要求天氣，大致經緯度會發送至 Open-Meteo（<code>https://api.open-meteo.com/v1/forecast</code>），該服務不需 API 金鑰；</li>
+        <li>如第 4 節所述，大致座標也可能納入隨後送往 OpenRouter 的解讀提示。</li>
       </ul>
-      <p>若你拒絕或無法取得定位，應用會以可見方式略過位置或（在需要位置作為起卦種子的時地方法上）後備為年月日時占，而不會悄悄改成三錢法或大衍。裝置日期與時間只在該次需要時於本機讀取，無需系統定位提示。</p>
+      <p>若你拒絕或無法取得定位，應用會以可見方式略過位置或（在需要位置作為起卦種子的時地方法上）後備為年月日時占，而不會悄悄改成三錢法或大衍。裝置日期與時間只在計畫要求時於本機讀取，無需系統定位提示。一次定位結果若尚未寫入日記，不會因雲端同步而上傳。</p>
 
       <h2 id="zh-account">6. 可選帳號與雲端同步</h2>
-      <p>登入位於「設定 → 帳號」。起卦、閱讀經文與本機日記都不需要帳號。即時解讀與追問需要已登入的帳號。</p>
-      <p>你一旦選擇建立或登入帳號，可能使用：</p>
+      <p>登入位於「設定 → 帳號」。起卦、閱讀經文、本機日記與本機 API 金鑰都不需要帳號。你一旦選擇建立或登入帳號，可能使用：</p>
       <ul>
         <li>電郵與密碼（可能需要驗證電郵；也可要求重設密碼電郵）；</li>
         <li>Google 登入；</li>
         <li>透過 Apple 登入（當此選項在應用中提供時）。若你使用「隱藏我的電郵」，帳號可能只顯示 Apple 的私人轉發地址。</li>
       </ul>
-      <p>帳號身份由託管的 Supabase Auth 處理。Supabase 可能保存使用者識別碼、電郵（或私人轉發地址）、電郵帳號的密碼雜湊、登入供應商紀錄，以及工作階段所需資料。Google 或 Apple 會按其登入流程處理你向他們授權的資料；應用再以識別權杖向 Supabase 建立工作階段。裝置上的登入工作階段存放於 Keychain。</p>
-      <p>登入後，帳號可把日記（包括已保留的追問回合）、個人資料（性別、生日、出生時辰）、今日一卦鎖定及翌日反思，上傳至營運者的 Supabase 專案，區域為 ap-southeast-1（新加坡），使同一帳號可在另一部裝置還原。為管理即時解讀與追問的免費額度，雲端亦可能保存用量計數。未送出的草稿、提醒與通知偏好，以及登入工作階段權杖，留在裝置上。</p>
-      <p>雲端同步與託管模型是應用正改為的做法。若你手上的版本尚未提供同步，該版本不會上傳日記，也不會向你索取 API 金鑰。</p>
+      <p>帳號身份由託管的 Supabase Auth 處理。Supabase 可能保存使用者識別碼、電郵（或私人轉發地址）、電郵帳號的密碼雜湊、登入供應商紀錄，以及工作階段所需資料。Google 或 Apple 會按其登入流程處理你向他們授權的資料；應用再以識別權杖向 Supabase 建立工作階段。裝置上的登入工作階段存放於 Keychain。這些身份資料在你登入時就會存在，與雲端同步是否開啟無關。</p>
+      <p>登入本身不會上傳日記、個人資料、今日一卦、追問或翌日反思。雲端同步是「設定 → 私隱」中的「雲端同步」控制，預設關閉。未登入時不能開啟。你在已登入的狀態下開啟它之後，應用才會把下列已保存的資料上傳到營運者的 Supabase 專案 askpanda（區域 ap-southeast-1，新加坡），並以該登入帳號為鍵。這些資料可能在香港以外處理：</p>
+      <ul>
+        <li>日記，包括問題、筮法、卦象、經文、解讀、點題心情、卦記事、安住此卦、事後標記、延遲準確度，以及可核對結果；已保存的今日一卦日記也在其中；</li>
+        <li>個人資料（性別、生日、出生時辰）；</li>
+        <li>今日一卦的鎖定，以及已快取的解讀；</li>
+        <li>已保留的追問串與追問訊息；</li>
+        <li>翌日反思。</li>
+      </ul>
+      <p>即使雲端同步已開啟，以下項目仍留在裝置上，不會上傳：未送出的追問草稿、你自行保存的 API 金鑰、模型偏好、提醒與通知偏好、尚未寫入日記的問卦欄位，以及登入工作階段權杖。</p>
+      <p>在另一部裝置登入同一個帳號，不會自行開啟雲端同步，也不會因此上傳或下載日記。該裝置要由你另行開啟「雲端同步」，才會與這個帳號的雲端副本合併。同一則日記保持一則；兩部裝置各自新起的卦會一併保留。</p>
+      <p>若你使用的版本還沒有「雲端同步」這個控制，該版本不會上傳日記、個人資料、今日一卦、追問或翌日反思。</p>
 
       <h2 id="zh-notifications">7. 本機通知與分享</h2>
-      <p>「今日一卦」每日提醒預設關閉。系統通知權限只在你選擇開啟後才會請求。提醒是裝置上的本機通知，不是遠端推播；預設時間為香港時間 08:00，內容例如「今日一卦已備：卦名。」可隨時在設定關閉。不會標為時間敏感，也不會用紅點催促。提醒與通知偏好只存在此裝置。</p>
+      <p>「今日一卦」每日提醒預設關閉。系統通知權限只在你選擇開啟後才會請求。提醒是裝置上的本機通知，不是遠端推播；預設時間為香港時間 08:00，內容例如「今日一卦已備：卦名。」可隨時在設定關閉。不會標為時間敏感，也不會用紅點催促。提醒與通知偏好只存在此裝置，不會因登入或雲端同步而上傳。</p>
       <p>分享會開啟系統分享表，內容是一張公開的經文卡片圖像（卦名、卦辭、日期與筮法說明）。卡片刻意不含你的問題、日記筆記或 AI 解讀。應用本身只把圖像交給系統分享表；若你選擇傳送到訊息、郵件或其他服務，該目的地會依其自身條款處理圖像。除非你在系統表中選擇「儲存圖像」，否則應用不請求相簿權限。</p>
 
       <h2 id="zh-not">8. 本應用不做的事</h2>
       <ul>
         <li>不內建分析、廣告、跨應用追蹤或營運者自己的崩潰回報工具。</li>
-        <li>不收集使用者的 API 金鑰。</li>
+        <li>不上傳你自行保存的 API 金鑰，也不代管一把公用的 OpenRouter 金鑰。</li>
+        <li>不因登入而上傳日記、個人資料、今日一卦、追問或翌日反思。這些資料只在你開啟「雲端同步」後才會上傳。</li>
         <li>不由模型另行起卦。卦象先在裝置上起定。</li>
-        <li>你未登入時，不上傳日記。</li>
+        <li>登出、關閉雲端同步，或刪除帳號，都不會清除此裝置上的日記或你自行保存的金鑰（見第 9 節）。</li>
+        <li>本政策所描述的範圍不包括應用內購或訂閱，因為目前產品沒有這些功能。</li>
       </ul>
-      <p>登出會停止雲端同步與即時解讀及追問，本機日記仍留在裝置上（見第 9 節）。應用正改為提供可選的自動續訂，以取得較高的解讀額度。當訂閱可供選購時，價格在 App Store 顯示，收費、續訂與取消由 Apple 處理。這些費用尚未開始收取。起卦、經文與日記無須付費。詳見<a href="../terms/">使用條款</a>。</p>
       <p>iOS 或你安裝的其他 App 可能依你在系統設定中的選擇，另行處理診斷或分享；那不是問熊自行加入的追蹤。</p>
 
-      <h2 id="zh-deletion">9. 登出、刪除帳號與本機日記</h2>
-      <p>若你已登入，可在「設定 → 帳號」登出，或要求刪除帳號。</p>
-      <p>登出會停止此裝置的雲端同步，以及即時 AI 解讀與追問。已在雲端的副本仍屬該帳號，直至你刪除帳號。登出不會刪除此裝置上的日記。</p>
-      <p>刪除帳號會移除 Supabase Auth 使用者，以及該帳號的全部雲端副本，包括日記、個人資料、今日一卦鎖定、翌日反思，以及用量計數（如有）。應用在確認時會說明：刪除的是帳號與雲端副本；本機日記仍留在此裝置，除非你另行在應用內刪除，或卸載應用。</p>
-      <p>若要一併移除本機日記，請在應用內刪除，或卸載應用。若此裝置仍留有個人資料欄位，可在設定中清除。提醒偏好本來就只在裝置上。較早版本留在本機的 API 金鑰（如仍存在）不是雲端紀錄；其後的版本可從裝置刪除這些殘留項目。若帳號刪除功能尚未可用，應用會顯示明確錯誤，而不會假裝已刪除。</p>
+      <h2 id="zh-deletion">9. 登出、關閉同步、刪除帳號與本機日記</h2>
+      <p>若你已登入，可在「設定 → 帳號」登出，或要求刪除帳號。雲端同步的開關在「設定 → 私隱」。</p>
+      <p>登出會結束此裝置上的登入工作階段，並停止雲端同步。已在雲端的副本仍留在該帳號。登出不會刪除這些副本，也不會刪除此裝置上的日記。你在這部裝置上為這個帳號所做的同步選擇會留下。之後以同一個帳號再登入，會恢復該選擇。以另一個帳號登入時，雲端同步保持關閉，直到你為該帳號開啟。</p>
+      <p>關閉雲端同步之後，這部裝置不再上傳或下載。本機日記與帳號都會保留。若該帳號已有雲端副本，你可以：</p>
+      <ul>
+        <li><strong>保留雲端副本。</strong>停止同步，雲端資料仍在。之後若再開啟雲端同步，會與這些副本合併。</li>
+        <li><strong>刪除雲端副本。</strong>帳號保留。該帳號在雲端的日記、個人資料、今日一卦、追問與翌日反思會刪除。本機日記仍在。</li>
+      </ul>
+      <p>若該帳號還沒有雲端副本，關閉同步只是讓資料繼續留在這部裝置。</p>
+      <p>刪除帳號會移除 Supabase Auth 使用者，以及該帳號的全部雲端副本。本機日記仍留在此裝置，除非你在應用內刪除，或卸載應用。你曾關閉同步並選擇保留雲端副本時，刪除帳號仍會移除那些副本。應用在確認時會說明：刪除的是帳號與雲端副本；本機日記仍留在此裝置，除非你另行在應用內刪除，或卸載應用。</p>
+      <p>若要一併移除本機日記，請在應用內刪除，或卸載應用。若此裝置仍留有個人資料欄位，可在設定中清除。提醒偏好與 API 金鑰本來就只在裝置上；刪除帳號不會清除你存在 Keychain 的金鑰。若刪除帳號或刪除雲端副本的功能尚未可用，應用會顯示明確錯誤，雲端副本與本機的同步選擇維持不變。</p>
 
       <h2 id="zh-children">10. 兒童</h2>
       <p>問熊並非以兒童為對象，也沒有為兒童設計的體驗。我們不會故意收集 13 歲以下兒童的個人資料。若你認為我們持有此類資料，請聯絡 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>，我們會刪除帳號側可控制的資料。</p>
 
       <h2 id="zh-rights">11. 保存、傳輸與你的權利</h2>
-      <p>本機日記與設定會留在裝置上，直到你刪除或卸載。登入後同步到 Supabase 的日記、個人資料、今日一卦鎖定、翌日反思與用量計數（如有），由 Supabase 代表營運者保存於區域 ap-southeast-1（新加坡），直至你刪除帳號或依請求刪除。帳號身份資料同樣在刪除帳號或依請求刪除前保存。</p>
-      <p>傳出裝置的內容可能在香港以外處理，並受該等供應商的政策約束。這包括同步資料與帳號資料（Supabase）、即時解讀與追問的內容（營運者委聘的第三方模型供應商）、該次有使用的天氣查詢（Open-Meteo），以及你選擇使用的 Google 或 Apple 登入。</p>
-      <p>你可要求查閱或更正我們所持有的帳號與雲端同步資料、要求刪除帳號，或就本政策提問。請電郵 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。本機日記由你在裝置上直接管理。香港《個人資料（私隱）條例》適用於營運者作為資料使用者的情況；本文件是產品說明，並非法律意見。</p>
+      <p>本機日記與設定會留在裝置上，直到你刪除或卸載。你開啟雲端同步後，上傳到 Supabase 專案 askpanda 的日記、個人資料、今日一卦、追問與翌日反思，由 Supabase 代表營運者保存於區域 ap-southeast-1（新加坡），直到你刪除這些雲端副本、刪除帳號，或依請求刪除。帳號身份資料在你刪除帳號或依請求刪除前保存，與雲端同步是否開啟無關。</p>
+      <p>傳出裝置的內容可能在香港以外處理，並受該等供應商的政策約束。這包括你開啟雲端同步後上傳的資料與帳號資料（Supabase，區域 ap-southeast-1，新加坡）、你以自己的金鑰送交的解讀或新聞查詢（OpenRouter、Tavily）、該次有使用的天氣查詢（Open-Meteo），以及你選擇使用的 Google 或 Apple 登入。</p>
+      <p>你可要求查閱或更正我們所持有的帳號與雲端同步資料、要求刪除帳號或雲端副本，或就本政策提問。請電郵 <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。本機日記由你在裝置上直接管理。香港《個人資料（私隱）條例》適用於營運者作為資料使用者的情況；本文件是產品說明，並非法律意見。</p>
 
       <h2 id="zh-contact">12. 變更與聯絡</h2>
       <p>若資料處理方式有實質變更，我們會更新本頁並修改生效日期。繼續使用應用即表示你知悉更新後的政策。聯絡：<a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>。</p>
@@ -139,19 +156,19 @@
       <p class="meta">問熊 (AskPanda), an iOS app, bundle ID com.vincentchunwai.zhiming.<br>
       Operator: Vincent Cheung (Apple team name: AskPanda team), an individual developer in Hong Kong.<br>
       Effective date: 30 November 2026 (Hong Kong).</p>
-      <p>This policy describes how AskPanda handles information, including cloud sync and a hosted model that the app is moving to. Without signing in, you can still cast a hexagram, read the classical text, and keep a journal on the device. Sign-in in Settings → Account remains optional. The sync practices below apply once you sign in. Live AI interpretation and follow-up also require a signed-in account.</p>
+      <p>This policy describes how AskPanda handles information. The default is on-device storage. Without signing in, you can still cast a hexagram, read the classical text, and keep a journal on the device. Sign-in in Settings → Account remains optional. Signing in does not by itself upload the journal, profile, today’s hexagram, follow-up, or reflections. Cloud sync is an optional Settings → Privacy control named Cloud sync, and it is off by default. The uploads in section 6 happen only after you turn that control on. AI interpretation still uses an API key you supply and store only on the device.</p>
       <nav class="toc" aria-label="Contents">
         <strong>Contents</strong>
         <ol>
           <li><a href="#en-who">Who operates the app</a></li>
-          <li><a href="#en-on-device">On-device data, and what sign-in may sync</a></li>
-          <li><a href="#en-keys">No user API keys</a></li>
-          <li><a href="#en-ai">When live interpretation and follow-up leave the device</a></li>
+          <li><a href="#en-on-device">Information that stays on the device by default</a></li>
+          <li><a href="#en-keys">API keys you supply</a></li>
+          <li><a href="#en-ai">When a reading leaves the device</a></li>
           <li><a href="#en-location">Location, weather, and time-and-place casts</a></li>
           <li><a href="#en-account">Optional account and cloud sync</a></li>
           <li><a href="#en-notifications">Local notifications and sharing</a></li>
           <li><a href="#en-not">What the app does not do</a></li>
-          <li><a href="#en-deletion">Sign-out, account deletion, and the local journal</a></li>
+          <li><a href="#en-deletion">Sign-out, turning sync off, account deletion, and the local journal</a></li>
           <li><a href="#en-children">Children</a></li>
           <li><a href="#en-rights">Retention, transfers, and your rights</a></li>
           <li><a href="#en-contact">Changes and contact</a></li>
@@ -161,85 +178,102 @@
       <h2 id="en-who">1. Who operates the app</h2>
       <p>AskPanda is operated by Vincent Cheung, an individual developer in Hong Kong (Apple developer team name: AskPanda team). For questions about this policy, requests about personal data, or account issues that you cannot complete in the app, email <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>.</p>
 
-      <h2 id="en-on-device">2. On-device data, and what sign-in may sync</h2>
-      <p>Hexagram casting (three-coin, yarrow, and the calculation for time-and-place methods) happens on your device. The hexagram is cast on the device first.</p>
-      <p>The journal, profile, today’s-hexagram lock, and next-day reflection are stored on the device. Until you sign in and sync, they are only on this device. After you sign in, the account may upload them to the operator’s Supabase project in the ap-southeast-1 region (Singapore), so the same account can restore them on another device. Follow-up turns that were kept are part of the journal and may be uploaded with it.</p>
-      <p>Unsent drafts, reminder and notification preferences, and auth session tokens stay on the device. The session token is stored in the on-device Keychain.</p>
+      <h2 id="en-on-device">2. Information that stays on the device by default</h2>
+      <p>Hexagram casting (three-coin, yarrow, and the calculation for time-and-place methods) happens on your device. The hexagram is cast on the device first. The journal, profile, today’s hexagram, follow-up, reflections, and most settings stay on the device by default.</p>
+      <p>Signing in does not by itself upload the journal, profile, today’s hexagram, follow-up, or reflections to the operator’s servers. Those records are uploaded to your account, as described in section 6, only after you turn on Cloud sync in Settings → Privacy.</p>
       <p>Information that may be stored locally includes:</p>
       <ul>
-        <li><strong>Journal (SwiftData on the device)</strong>: your question, cast time and method, hexagram data, excerpts of traditional text, the AI interpretation, checkable outcomes and later marks, optional feeling labels and journal notes, follow-up turns that were kept, and references to past journal rows you choose to include in a follow-up. Until it is synced, this stays on this device. After you sign in, the saved journal may be uploaded as described above, so the same account can restore it on another device.</li>
-        <li><strong>Settings → Profile</strong>: optional gender, birthday, and birth time. You can fill these in without an account. After you sign in, they may be uploaded to the Supabase project named above. They may adjust the wording of today’s hexagram note and its “attend / ease” lines. They do not change the locked hexagram for the day.</li>
-        <li><strong>Today’s hexagram lock and next-day reflection</strong>: until they are synced, they stay on the device. After you sign in, they may be uploaded with the account. Reminder preferences stay on the device.</li>
-        <li><strong>Skippable ask-form fields</strong> for a given reading (for example age, gender, a clarification note, and time-and-place inputs such as counts, direction, colour, or a dream image when that cast asks): held in memory for that cast. Leaving them blank skips them and does not block starting a cast. If you fill them in and choose to include them in that reading, they may be sent with the interpretation (see section 4). The journal does not keep a separate long-term field for them.</li>
+        <li><strong>Journal (SwiftData on the device)</strong>: your question, cast time and method, hexagram data, excerpts of traditional text, the AI interpretation, checkable outcomes and later marks, optional feeling labels and journal notes, follow-up conversation, and references to past journal rows you choose to include in a follow-up. This stays on this device unless you turn cloud sync on. After you turn it on, the saved journal may be uploaded as described in section 6.</li>
+        <li><strong>Settings → Profile</strong>: optional gender, birthday, and birth time. These stay on this device by default and do not require an account. Signing in does not upload them. They are uploaded to your account only after you turn cloud sync on. They may adjust the wording of today’s hexagram note and its “attend / ease” lines. They do not change the locked hexagram for the day.</li>
+        <li><strong>Today’s hexagram lock and next-day reflections</strong>: these stay on the device until you turn cloud sync on, and may then be uploaded as described in section 6. Reminder preferences and the model name stay on the device.</li>
+        <li><strong>Skippable ask-form fields</strong> for a given reading (for example age, gender, a clarification note, and time-and-place inputs such as counts, direction, colour, or a dream image when that cast asks): held in memory for that cast. Leaving them blank skips them and does not block starting a cast. If you fill them in, they may be sent with that reading’s prompt (see section 4). The journal does not keep a separate long-term field for them. Content that has not been saved onto a journal entry is not uploaded by cloud sync.</li>
       </ul>
-      <p>In the app you can delete a journal entry, clear profile fields, or turn reminders off. Uninstalling the app usually removes the local journal, subject to how iOS manages data on that device. Section 9 explains how sign-out and account deletion treat the local journal and cloud copies.</p>
+      <p>In the app you can delete a journal entry, clear profile fields, clear an API key, or turn reminders off. Uninstalling the app usually removes the local journal and keys, subject to how iOS manages data on that device. Section 9 explains how sign-out, turning cloud sync off, and account deletion treat the local journal and cloud copies.</p>
 
-      <h2 id="en-keys">3. No user API keys</h2>
-      <p>AskPanda does not collect a user API key. Live interpretation and follow-up are performed by the app on the operator’s behalf, through a third-party model provider engaged by the operator (see section 4).</p>
-      <p>Older builds may have stored an OpenRouter or Tavily key only on this device, in the Keychain. Later builds stop asking for an API key and can delete those leftovers from the device. Those keys are not uploaded to AskPanda’s servers.</p>
-
-      <h2 id="en-ai">4. When live interpretation and follow-up leave the device</h2>
-      <p>Live AI interpretation, including the note for today’s hexagram, and follow-up require a signed-in account. While signed out, you can still cast, read the classical text, and keep a local journal. If you ask for an interpretation, the app prompts you to sign in.</p>
-      <p>On versions that offer this, the app performs live interpretation and follow-up on the operator’s behalf, through a third-party model provider engaged by the operator. This policy does not name a provider that is not yet final. The hexagram is always cast on the device first. What is sent to the model is the hexagram already cast. The model does not cast another one.</p>
-      <p>To complete that interpretation or follow-up, the app may send the following to that provider. That processing may take place outside Hong Kong:</p>
+      <h2 id="en-keys">3. API keys you supply</h2>
+      <p>AI interpretation and the news connector use bring-your-own keys. AskPanda does not host a shared key. The current app still asks you for a key in Settings:</p>
       <ul>
-        <li>your question;</li>
-        <li>the hexagram already cast on the device;</li>
-        <li>related classical text;</li>
-        <li>context you chose to include for that reading, and profile fields used for wording (gender, birthday, and birth time, if you filled them in and they are included). A clarification, feeling label, journal note, or past journal row is sent only when you choose to include it. Past journal rows are not added automatically in full.</li>
+        <li><strong>OpenRouter</strong> key: you may paste it in Settings and save it to the on-device Keychain (this device only, available after first unlock). Without a key, casting and the journal still work; interpretation uses a local mock and does not call OpenRouter.</li>
+        <li><strong>Tavily</strong> key (optional): also stored only in the on-device Keychain. It is used only when a context plan for that reading requests news and a key is saved. Without a key, the news connector cannot complete a live call.</li>
       </ul>
-      <p>If that reading used location, the content sent to the model may include approximate coordinates, even when the result screen only says that an approximate location was used (see section 5). The provider handles the content under its own policy.</p>
-      <p>What may be uploaded to Supabase after sign-in is the saved journal, profile, today’s-hexagram lock, and next-day reflection. What is sent to the model is the content needed for that interpretation or follow-up.</p>
+      <p>Keys are not written to UserDefaults, app logs, or any AskPanda server. Turning cloud sync on does not upload them. The model name is not a secret and is stored as a local preference.</p>
+
+      <h2 id="en-ai">4. When a reading leaves the device</h2>
+      <p>If you have saved an OpenRouter key and you take a step that needs a model, the app sends a request to <code>https://openrouter.ai/api/v1/chat/completions</code> with your key. That may include:</p>
+      <ul>
+        <li><strong>Context planning</strong>: your question and the list of available capabilities, so the app can decide whether to ask optional fields, read the device clock or location, or fetch external context.</li>
+        <li><strong>AI interpretation</strong> (when a reading or today’s hexagram note is requested): your question, the already-fixed hexagram and related traditional text, gathered facts included for that reading, and — for today’s hexagram, if you have filled in a profile — gender, birthday, and birth time, for wording only. If location was collected for that reading, the prompt may include approximate coordinates, even though the result screen only says that an approximate location was used.</li>
+        <li><strong>Follow-up on a fixed hexagram</strong>: the original question, the fixed hexagram, the first interpretation, and the follow-up thread. Past journal rows are sent only when you explicitly include them. A feeling label or journal note is sent only if you choose to include it.</li>
+      </ul>
+      <p>OpenRouter may forward the prompt to the model provider you selected (you can change the model slug in Settings; the app ships with a default). Those providers handle the content under their own policies, and that processing may take place outside Hong Kong. The operator of AskPanda cannot see your key and does not host a shared OpenRouter key. The hexagram is always cast on the device first. What is sent to the model is the hexagram already cast. The model does not cast another one.</p>
+      <p>When a context plan requests news and you have saved a Tavily key, the app POSTs <strong>the question text unchanged</strong> as the search query to <code>https://api.tavily.com/search</code> (topic: news).</p>
+      <p>The in-app market-quote connector is unconfigured by default and does not send requests to a market data vendor. If that changes, this policy will be updated.</p>
+      <p>Sending content to OpenRouter or Tavily is that reading or news query. It is separate from cloud sync. Asking for an interpretation does not turn cloud sync on. The model receives that request. The saved journal and the other records in section 6 are uploaded to the askpanda project only after you turn cloud sync on in Settings → Privacy.</p>
 
       <h2 id="en-location">5. Location, weather, and time-and-place casts</h2>
-      <p>The app requests When-In-Use location permission only when that cast’s context plan needs device location. Accuracy is on the order of a kilometre. If the plan does not ask for location, the app does not raise a location prompt for weather or for any other reason.</p>
+      <p>The app requests When-In-Use location permission only if that reading’s context plan lists <code>device.location</code>. Accuracy is on the order of a kilometre. Weather alone does not trigger a location prompt if location was not planned.</p>
       <p>If you grant permission and a fix is obtained:</p>
       <ul>
         <li>it may be used on-device as an input to a time-and-place / Meihua method when the selected method needs location;</li>
-        <li>if that cast also needs weather, approximate latitude and longitude are sent to Open-Meteo (<code>https://api.open-meteo.com/v1/forecast</code>), which does not use an API key;</li>
-        <li>as described in section 4, approximate coordinates may also be included in the interpretation sent to the hosted model.</li>
+        <li>if the plan also requests weather, approximate latitude and longitude are sent to Open-Meteo (<code>https://api.open-meteo.com/v1/forecast</code>), which does not use an API key;</li>
+        <li>as described in section 4, approximate coordinates may also be included in the later OpenRouter interpretation prompt.</li>
       </ul>
-      <p>If you decline or no fix is available, the app visibly omits location or, for time-and-place methods that needed location as a hexagram seed, falls back to the classic year-month-day-hour formula. It does not silently switch to coins or yarrow. The device date and time are read locally when that cast needs them, without a system location prompt.</p>
+      <p>If you decline or no fix is available, the app visibly omits location or, for time-and-place methods that needed location as a hexagram seed, falls back to the classic year-month-day-hour formula. It does not silently switch to coins or yarrow. The device date and time are read locally when the plan asks for them, without a system location prompt. A location fix that has not been saved onto a journal entry is not uploaded by cloud sync.</p>
 
       <h2 id="en-account">6. Optional account and cloud sync</h2>
-      <p>Sign-in lives in Settings → Account. Casting, the classical text, and a local journal do not require an account. Live interpretation and follow-up require a signed-in account.</p>
-      <p>Once you choose to create or sign in to an account, you may use:</p>
+      <p>Sign-in lives in Settings → Account. Casting, the classical text, a local journal, and on-device API keys do not require an account. Once you choose to create or sign in to an account, you may use:</p>
       <ul>
         <li>email and password (email confirmation may be required; you may also request a password-reset email);</li>
         <li>Google sign-in;</li>
         <li>Sign in with Apple, when that option is offered in the app. If you use Hide My Email, the account may show only Apple’s private relay address.</li>
       </ul>
-      <p>Account identity is handled by hosted Supabase Auth. Supabase may store a user identifier, an email address (or a private relay address), a password hash for email accounts, identity-provider records, and session material. Google or Apple process the information you authorise in their sign-in flow; the app then uses an identity token to create a Supabase session. The session on the device is stored in the Keychain.</p>
-      <p>After you sign in, the account may upload the journal (including follow-up turns that were kept), profile (gender, birthday, and birth time), today’s-hexagram locks, and next-day reflections to the operator’s Supabase project in the ap-southeast-1 region (Singapore), so the same account can restore them on another device. To administer the free allowance of live interpretation and follow-up, the cloud copy may also include usage counters. Unsent drafts, reminder and notification preferences, and auth session tokens stay on the device.</p>
-      <p>Cloud sync and the hosted model are what the app is moving to. If the version you have does not yet include sync, that version does not upload the journal and does not ask you for an API key.</p>
+      <p>Account identity is handled by hosted Supabase Auth. Supabase may store a user identifier, an email address (or a private relay address), a password hash for email accounts, identity-provider records, and session material. Google or Apple process the information you authorise in their sign-in flow; the app then uses an identity token to create a Supabase session. The session on the device is stored in the Keychain. That identity record exists once you sign in, whether or not cloud sync is on.</p>
+      <p>Signing in does not by itself upload the journal, profile, today’s hexagram, follow-up, or reflections. Cloud sync is the Cloud sync control in Settings → Privacy. It is off by default, and it cannot be turned on while you are signed out. After you turn it on while signed in, the app uploads the saved records below to the operator’s Supabase project named askpanda, in the ap-southeast-1 region (Singapore), keyed to the signed-in account. That processing may take place outside Hong Kong:</p>
+      <ul>
+        <li>the journal, including the question, method, hexagram, classical text, interpretation, feeling label, journal note, the choice to stay with that hexagram, later marks, delayed accuracy, and checkable outcomes, including a saved today’s-hexagram entry;</li>
+        <li>profile (gender, birthday, and birth time);</li>
+        <li>today’s-hexagram locks and the cached interpretation;</li>
+        <li>follow-up threads and follow-up messages that were kept;</li>
+        <li>next-day reflections.</li>
+      </ul>
+      <p>Even while cloud sync is on, the following stay on the device and are not uploaded: unsent follow-up drafts, API keys you saved, the model preference, reminder and notification preferences, ask-form fields that have not been saved onto a journal entry, and auth session tokens.</p>
+      <p>Signing in to the same account on another device does not by itself turn cloud sync on, and it does not upload or download the journal. That device merges with the account’s cloud copies only after you turn Cloud sync on there. The same journal entry stays one entry. New casts made separately on two devices are both kept.</p>
+      <p>If the version you are using does not yet include the Cloud sync control, that version does not upload the journal, profile, today’s hexagram, follow-up, or reflections.</p>
 
       <h2 id="en-notifications">7. Local notifications and sharing</h2>
-      <p>The daily reminder for today’s hexagram is off by default. The app asks for system notification permission only after you opt in. These are local notifications on the device, not remote push. The default time is 08:00 Hong Kong time. The body is along the lines of “Today’s hexagram is ready: [name].” You can turn this off in Settings at any time. Reminders are not Time Sensitive and do not accumulate badge nags. Reminder and notification preferences stay on the device.</p>
+      <p>The daily reminder for today’s hexagram is off by default. The app asks for system notification permission only after you opt in. These are local notifications on the device, not remote push. The default time is 08:00 Hong Kong time. The body is along the lines of “Today’s hexagram is ready: [name].” You can turn this off in Settings at any time. Reminders are not Time Sensitive and do not accumulate badge nags. Reminder and notification preferences stay on this device. Sign-in and cloud sync do not upload them.</p>
       <p>Sharing opens the system share sheet with a public scripture card image (hexagram name, judgment text, date, and method lines). The card is designed not to include your question, journal notes, or AI interpretation. The app only hands that image to the system sheet; if you send it to Messages, Mail, or another service, that destination handles the image under its own terms. The app does not request Photo Library access unless you choose Save Image in the system sheet.</p>
 
       <h2 id="en-not">8. What the app does not do</h2>
       <ul>
         <li>It does not include built-in analytics, advertising, cross-app tracking, or an operator-run crash reporter.</li>
-        <li>It does not collect a user API key.</li>
+        <li>It does not upload an API key you saved, and it does not host a shared OpenRouter key.</li>
+        <li>It does not upload the journal, profile, today’s hexagram, follow-up, or reflections because you signed in. Those records are uploaded only after you turn Cloud sync on.</li>
         <li>The model does not cast a new hexagram. The hexagram is cast on the device first.</li>
-        <li>It does not upload the journal while you are signed out.</li>
+        <li>Signing out, turning cloud sync off, or deleting the account does not erase the journal or the keys stored on this device (see section 9).</li>
+        <li>This policy does not cover in-app purchases or subscriptions, because the product does not offer them.</li>
       </ul>
-      <p>Signing out stops cloud sync, live interpretation, and follow-up. The journal on the device remains (see section 9). An optional auto-renewable subscription for a higher interpretation allowance is part of the product the app is moving to. When it is offered, Apple shows the price in the App Store and handles billing, renewal, and cancellation. Those charges have not started. Casting, the classical text, and the journal do not require payment. See the <a href="../terms/">Terms of Use</a>.</p>
       <p>iOS or other apps you install may process diagnostics or shared items according to your system settings. That is not tracking added by AskPanda.</p>
 
-      <h2 id="en-deletion">9. Sign-out, account deletion, and the local journal</h2>
-      <p>If you are signed in, you can sign out or request account deletion in Settings → Account.</p>
-      <p>Sign-out stops cloud sync on this device, and stops live AI interpretation and follow-up. Cloud copies remain with the account until you delete the account. Sign-out does not delete the journal on this device.</p>
-      <p>Account deletion removes the Supabase Auth user and all cloud copies for that account, including the journal, profile, today’s-hexagram locks, next-day reflections, and usage counters if any. The in-app confirmation states that deletion removes the account and its cloud copies, and that the journal on this device remains unless you delete it in the app or uninstall the app.</p>
-      <p>To remove the local journal as well, delete it in the app or uninstall the app. If profile fields remain on this device, you can clear them in Settings. Reminder preferences were only on the device. API keys left by an older build, if any remain, are not a cloud record. Later builds can delete those leftovers from the device. If account deletion is not yet available, the app shows a clear error rather than pretending the account was deleted.</p>
+      <h2 id="en-deletion">9. Sign-out, turning sync off, account deletion, and the local journal</h2>
+      <p>If you are signed in, you can sign out or request account deletion in Settings → Account. The cloud sync switch is in Settings → Privacy.</p>
+      <p>Sign-out ends the session on this device and stops cloud sync. Cloud copies remain with the account. Sign-out does not delete those copies, and it does not delete the journal on this device. The sync choice you made on this device for that account stays. Signing back in to the same account restores that choice. Signing in to a different account leaves cloud sync off until you turn it on for that account.</p>
+      <p>After you turn cloud sync off, this device no longer uploads or downloads. The account and the on-device journal both remain. If the account already has cloud copies, you can:</p>
+      <ul>
+        <li><strong>Leave the cloud copies.</strong> Sync stops, and the cloud data remains. If you turn cloud sync on again later, this device merges with those copies.</li>
+        <li><strong>Delete the cloud copies.</strong> The account remains. The cloud copies of the journal, profile, today’s hexagram, follow-up, and reflections for that account are deleted. The journal on this device remains.</li>
+      </ul>
+      <p>If the account has no cloud copies, turning sync off leaves the data on this device.</p>
+      <p>Account deletion removes the Supabase Auth user and all cloud copies for that account. The journal on this device remains unless you delete it in the app or uninstall the app. The same applies if you had turned sync off and left the cloud copies in place: deleting the account still removes those copies. The in-app confirmation states that deletion removes the account and its cloud copies, and that the journal on this device remains unless you delete it in the app or uninstall the app.</p>
+      <p>To remove the local journal as well, delete it in the app or uninstall the app. If profile fields remain on this device, you can clear them in Settings. Reminder preferences and API keys were only on the device. Account deletion does not clear keys stored in the Keychain. If account deletion or deletion of cloud copies is not yet available, the app shows a clear error and leaves the cloud copies and the on-device sync choice unchanged.</p>
 
       <h2 id="en-children">10. Children</h2>
       <p>AskPanda is not directed at children and is not designed as a children’s experience. We do not knowingly collect personal data from children under 13. If you believe we have such information, contact <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a> and we will delete what we can control on the account side.</p>
 
       <h2 id="en-rights">11. Retention, transfers, and your rights</h2>
-      <p>The local journal and settings remain on the device until you delete them or uninstall the app. The journal, profile, today’s-hexagram locks, next-day reflections, and usage counters if any, once synced to Supabase after sign-in, are kept by Supabase on the operator’s behalf in the ap-southeast-1 region (Singapore) until you delete the account or we delete them on request. Account identity data is kept until you delete the account or we delete it on request.</p>
-      <p>Information that leaves the device may be processed outside Hong Kong and is subject to those providers’ policies. That includes synced data and account data (Supabase), the content of live interpretation and follow-up (the third-party model provider engaged by the operator), a weather query when that cast uses one (Open-Meteo), and Google or Apple sign-in when you choose it.</p>
-      <p>You may ask to access or correct account data and synced cloud data we hold, request deletion of an account, or ask a question about this policy, at <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>. You manage the on-device journal directly in the app. The Hong Kong Personal Data (Privacy) Ordinance applies where the operator is a data user. This document describes the product; it is not legal advice.</p>
+      <p>The local journal and settings remain on the device until you delete them or uninstall the app. After you turn cloud sync on, the journal, profile, today’s hexagram, follow-up, and reflections uploaded to the Supabase project named askpanda are kept by Supabase on the operator’s behalf in the ap-southeast-1 region (Singapore) until you delete those cloud copies, delete the account, or we delete them on request. Account identity data is kept until you delete the account or we delete it on request, whether or not cloud sync is on.</p>
+      <p>Information that leaves the device may be processed outside Hong Kong and is subject to those providers’ policies. That includes data uploaded after you turn cloud sync on, and account data (Supabase, region ap-southeast-1, Singapore), a reading or news query sent with your own key (OpenRouter, Tavily), a weather query when that cast uses one (Open-Meteo), and Google or Apple sign-in when you choose it.</p>
+      <p>You may ask to access or correct account data and synced cloud data we hold, request deletion of an account or of cloud copies, or ask a question about this policy, at <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>. You manage the on-device journal directly in the app. The Hong Kong Personal Data (Privacy) Ordinance applies where the operator is a data user. This document describes the product; it is not legal advice.</p>
 
       <h2 id="en-contact">12. Changes and contact</h2>
       <p>If how information is handled changes in a material way, this page will be updated and the effective date will change. Continued use of the app means you are aware of the updated policy. Contact: <a href="mailto:vincentcheung5a05@gmail.com">vincentcheung5a05@gmail.com</a>.</p>
