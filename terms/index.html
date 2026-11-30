@@ -26,14 +26,14 @@
       <h1>使用條款</h1>
       <p class="meta">問熊（AskPanda），iOS 應用，Bundle ID：com.vincentchunwai.zhiming。<br>
       營運者：Vincent Cheung（Apple 開發者團隊名稱：AskPanda team），香港個人開發者。<br>
-      生效日期：2026年11月29日（香港）。</p>
+      生效日期：2026年11月30日（香港）。</p>
       <p>使用問熊，即表示你同意本條款及<a href="../privacy/">私隱政策</a>。若不同意，請勿使用本應用。</p>
       <nav class="toc" aria-label="目錄">
         <strong>目錄</strong>
         <ol>
           <li><a href="#zh-t-app">本應用是什麼</a></li>
           <li><a href="#zh-t-advice">並非專業意見</a></li>
-          <li><a href="#zh-t-account">可選帳號與本機資料</a></li>
+          <li><a href="#zh-t-account">可選帳號與雲端同步</a></li>
           <li><a href="#zh-t-use">可接受的使用</a></li>
           <li><a href="#zh-t-availability">可用性與第三方服務</a></li>
           <li><a href="#zh-t-ip">知識產權</a></li>
@@ -43,8 +43,8 @@
       </nav>
 
       <h2 id="zh-t-app">1. 本應用是什麼</h2>
-      <p>問熊是可選用的消費軟體：供你在裝置上以傳統方式起卦，閱讀古典經文，並在你自行提供解讀金鑰時，取得清楚標示的 AI 解讀，再把記錄留在本機日記。它不是必須訂閱或必須登入的服務，也不是廟宇、諮商室或專業事務所的替代品。</p>
-      <p>你可以不建立帳號、不提供 API 金鑰而使用起卦與日記；此時解讀為本機模擬佔位，而非即時模型輸出。</p>
+      <p>問熊是可選用的消費軟體：供你在裝置上以傳統方式起卦，閱讀古典經文，並在你自行提供解讀金鑰時，取得清楚標示的 AI 解讀。日記預設留在本機。雲端同步是「設定 → 私隱」裡的可選控制；登入本身不會上傳日記、個人資料、今日一卦、追問或翌日反思。它不是必須訂閱或必須登入的服務，也不是廟宇、諮商室或專業事務所的替代品。</p>
+      <p>你可以不建立帳號、不提供 API 金鑰而使用起卦與日記；此時解讀為本機模擬佔位，而非即時模型輸出。目前的應用仍會在設定中向你索取 API 金鑰。</p>
 
       <h2 id="zh-t-advice">2. 並非專業意見</h2>
       <p>周易經文、起卦結果與 AI 解讀僅供反思、記錄與自我實驗。它們不是：</p>
@@ -56,15 +56,18 @@
       </ul>
       <p>應用內若列出官方支援專線，僅作轉介參考；問熊不能提供危機輔導或治療。你不應僅依據一則解讀作出健康、法律、財務或安全方面的決定。如有需要，請尋求有資格的專業人士協助。</p>
 
-      <h2 id="zh-t-account">3. 可選帳號與本機資料</h2>
-      <p>帳號位於「設定 → 帳號」，不是使用本應用的前提。若你選擇以電郵、Google 或（在提供時）Apple 登入，即須為該帳號提供準確資料，並妥善保管密碼或第三方登入。登入工作階段存放於本機 Keychain。</p>
-      <p>你可隨時登出。刪除帳號會刪除帳號紀錄，但不會自動清除此裝置上的日記或你自行保存的 API 金鑰。本機日記、個人資料與金鑰由你在裝置上管理，細節見私隱政策。</p>
-      <p>若你使用自己的 OpenRouter 或 Tavily 金鑰，你也須遵守該等供應商的條款，並自行承擔相關費用與使用限制。</p>
+      <h2 id="zh-t-account">3. 可選帳號與雲端同步</h2>
+      <p>帳號位於「設定 → 帳號」。起卦、閱讀經文、本機日記與本機 API 金鑰都不需要登入。若你選擇以電郵、Google 或（在提供時）Apple 登入，即須為該帳號提供準確資料，並妥善保管密碼或第三方登入。登入工作階段存放於本機 Keychain。登入本身不會上傳日記、個人資料、今日一卦、追問或翌日反思。</p>
+      <p>雲端同步位於「設定 → 私隱」，預設關閉。你須已登入，並自行開啟這個控制，應用才會把日記（包括可核對結果與已保留的追問）、個人資料（性別、生日、出生時辰）、今日一卦鎖定及翌日反思，上傳至營運者的 Supabase 專案 askpanda（區域 ap-southeast-1，新加坡），並以該登入帳號為鍵。這些資料可能在香港以外處理。未送出的追問草稿、提醒與通知偏好、模型偏好，以及 API 金鑰，留在裝置上。在另一部裝置登入，不會自行開啟雲端同步。細節見私隱政策。</p>
+      <p>你可關閉雲端同步。關閉後，這部裝置不再上傳或下載。本機日記與帳號都會保留。若已有雲端副本，你可以保留這些副本，或刪除這些副本。保留雲端副本表示之後再開啟雲端同步時，會與這些副本合併。刪除雲端副本會刪除該帳號在雲端的日記、個人資料、今日一卦、追問與翌日反思；帳號與本機日記仍在。</p>
+      <p>你可隨時登出。登出會停止此裝置的雲端同步。已在雲端的副本仍屬該帳號。本機日記仍留在此裝置。之後以同一個帳號再登入，會恢復你在這部裝置上為該帳號做過的同步選擇。</p>
+      <p>刪除帳號會移除 Supabase Auth 使用者及全部雲端副本。本機日記仍留在此裝置，除非你在應用內刪除或卸載應用。你曾關閉同步並選擇保留雲端副本時，刪除帳號仍會移除那些副本。應用在確認刪除時會說明：刪除的是帳號與雲端副本；本機日記仍留在此裝置，除非你另行在應用內刪除，或卸載應用。</p>
+      <p>若你使用自己的 OpenRouter 或 Tavily 金鑰，你也須遵守該等供應商的條款，並自行承擔相關費用與使用限制。金鑰不會因登入或雲端同步而上傳到問熊的伺服器。</p>
 
       <h2 id="zh-t-use">4. 可接受的使用</h2>
       <p>你只可為合法、個人、非侵權的目的使用本應用。你不得：</p>
       <ul>
-        <li>試圖干擾、破解或濫用應用、帳號服務或你所連接的第三方 API；</li>
+        <li>試圖干擾、破解或濫用應用、帳號服務、雲端同步，或你所連接的第三方 API；</li>
         <li>利用本應用騷擾他人、散佈違法內容，或作出欺詐；</li>
         <li>把本應用或其中的 AI 輸出，表述為專業、官方或必然靈驗的判斷；</li>
         <li>在未獲授權下，大量抓取或重新發布應用的軟體、界面或非公開部分。</li>
@@ -72,13 +75,13 @@
       <p>營運者可在合理情況下暫停或終止帳號，或停止提供本應用，尤其是在你違反本條款，或法律或平台規則有所要求時。</p>
 
       <h2 id="zh-t-availability">5. 可用性與第三方服務</h2>
-      <p>本應用按「現況」與「現有」基礎提供。功能可能變更、暫停或中斷，包括依賴你自身金鑰、網絡，或 OpenRouter、Tavily、Open-Meteo、Supabase、Google、Apple 及 App Store 等第三方的部分。營運者無法保證這些第三方持續可用，也不對其停機、政策變更或內容處理作出保證。</p>
-      <p>情境規劃、新聞或天氣只在該次計畫與你的設定（包括金鑰與權限）允許時才會進行。沒有金鑰時，應用仍可在本機起卦。</p>
+      <p>本應用按「現況」與「現有」基礎提供。功能可能變更、暫停或中斷，包括依賴你自身金鑰、網絡，或 OpenRouter、Tavily、Open-Meteo、Supabase、Google、Apple 及 App Store 等第三方的部分。你開啟雲端同步時，同步依賴 Supabase 專案 askpanda。營運者無法保證這些第三方持續可用，也不對其停機、政策變更或內容處理作出保證。</p>
+      <p>情境規劃、新聞或天氣只在該次計畫與你的設定（包括金鑰與權限）允許時才會進行。沒有金鑰時，應用仍可在本機起卦。未登入或未開啟雲端同步時，日記留在本機。</p>
 
       <h2 id="zh-t-ip">6. 知識產權</h2>
       <p><strong>古典經文。</strong>應用中的周易卦辭、爻辭等古典中文文本屬古代文獻，為公有領域。部分英譯判斷採用 James Legge《The Sacred Books of the East》第十六卷（1882）的公有領域譯文。應用不含 Wilhelm/Baynes 譯本。其餘簡短英文釋義為本專案撰寫的說明，並非該受著作權保護譯本的替代。</p>
       <p><strong>應用軟體與界面。</strong>問熊的軟體、界面設計、文案編排、今日一卦與分享卡片等表達形式，以及吉祥物與排版設計，由營運者或其授權方擁有。除法律允許的合理使用或公有領域文本外，未經許可，你不得複製或再授權應用本身。</p>
-      <p>你保留對自己輸入內容（例如問題與日記）的權利。你授權營運者及你所選擇連接的處理者，為提供你所要求的解讀或帳號功能而處理該等內容，範圍以私隱政策為準。</p>
+      <p>你保留對自己輸入內容（例如問題與日記）的權利。你授權營運者，以及營運者為提供你所開啟的雲端同步或帳號功能而委聘的處理者，按私隱政策處理該等內容。若你以自己的 API 金鑰連接第三方以取得解讀，該等處理者按其自身條款處理你所送出的內容。</p>
 
       <h2 id="zh-t-liability">7. 責任限制</h2>
       <p>在適用法律允許的最大範圍內，應用與相關解讀均按現況提供，不附帶明示或默示保證，包括適銷性、特定用途適用性及不侵權。營運者不以周易或 AI 輸出的準確、完整、及時或適合作出保證。</p>
@@ -96,14 +99,14 @@
       <h1>Terms of Use</h1>
       <p class="meta">問熊 (AskPanda), an iOS app, bundle ID com.vincentchunwai.zhiming.<br>
       Operator: Vincent Cheung (Apple team name: AskPanda team), an individual developer in Hong Kong.<br>
-      Effective date: 29 November 2026 (Hong Kong).</p>
+      Effective date: 30 November 2026 (Hong Kong).</p>
       <p>By using AskPanda, you agree to these terms and to the <a href="../privacy/">Privacy Policy</a>. If you do not agree, do not use the app.</p>
       <nav class="toc" aria-label="Contents">
         <strong>Contents</strong>
         <ol>
           <li><a href="#en-t-app">What the app is</a></li>
           <li><a href="#en-t-advice">Not professional advice</a></li>
-          <li><a href="#en-t-account">Optional account and on-device data</a></li>
+          <li><a href="#en-t-account">Optional account and cloud sync</a></li>
           <li><a href="#en-t-use">Acceptable use</a></li>
           <li><a href="#en-t-availability">Availability and third-party services</a></li>
           <li><a href="#en-t-ip">Intellectual property</a></li>
@@ -113,8 +116,8 @@
       </nav>
 
       <h2 id="en-t-app">1. What the app is</h2>
-      <p>AskPanda is optional consumer software. It lets you cast a hexagram on your device in a traditional way, read classical text, and — if you supply your own interpretation key — receive a clearly labelled AI reading, then keep a record in an on-device journal. It is not a service you must subscribe to or sign in to use, and it is not a substitute for a temple, a clinic, or a professional office.</p>
-      <p>You may use casting and the journal without an account and without an API key. In that case, interpretation is a local placeholder, not a live model response.</p>
+      <p>AskPanda is optional consumer software. It lets you cast a hexagram on your device in a traditional way, read classical text, and — if you supply your own interpretation key — receive a clearly labelled AI reading. The journal stays on the device by default. Cloud sync is an optional control in Settings → Privacy. Signing in does not by itself upload the journal, profile, today’s hexagram, follow-up, or reflections. The app is not a service you must subscribe to or sign in to use, and it is not a substitute for a temple, a clinic, or a professional office.</p>
+      <p>You may use casting and the journal without an account and without an API key. In that case, interpretation is a local placeholder, not a live model response. The current app still asks for an API key in Settings.</p>
 
       <h2 id="en-t-advice">2. Not professional advice</h2>
       <p>I Ching text, cast results, and AI interpretations are for reflection, record-keeping, and self-experiment only. They are not:</p>
@@ -126,15 +129,18 @@
       </ul>
       <p>Official support numbers listed in the app, if any, are referrals only. AskPanda cannot provide crisis counselling or treatment. Do not rely on a reading alone for health, legal, financial, or safety decisions. Seek qualified professional help where needed.</p>
 
-      <h2 id="en-t-account">3. Optional account and on-device data</h2>
-      <p>The account area is in Settings → Account and is not required to use the app. If you choose to sign in with email, Google, or (when offered) Apple, you must provide accurate details for that account and keep your password or third-party login safe. The session is stored in the on-device Keychain.</p>
-      <p>You may sign out at any time. Deleting the account deletes the account record. It does not automatically erase the journal or API keys stored on this device. You manage the local journal, profile, and keys on the device, as described in the Privacy Policy.</p>
-      <p>If you use your own OpenRouter or Tavily key, you must also comply with those providers’ terms and are responsible for their charges and usage limits.</p>
+      <h2 id="en-t-account">3. Optional account and cloud sync</h2>
+      <p>The account area is in Settings → Account. Casting, the classical text, a local journal, and on-device API keys do not require sign-in. If you choose to sign in with email, Google, or (when offered) Apple, you must provide accurate details for that account and keep your password or third-party login safe. The session is stored in the on-device Keychain. Signing in does not by itself upload the journal, profile, today’s hexagram, follow-up, or reflections.</p>
+      <p>Cloud sync is in Settings → Privacy and is off by default. The app uploads the journal (including checkable outcomes and follow-up turns that were kept), profile (gender, birthday, and birth time), today’s-hexagram locks, and next-day reflections only after you are signed in and you turn that control on. Those records go to the operator’s Supabase project named askpanda, in the ap-southeast-1 region (Singapore), keyed to the signed-in account, and may be processed outside Hong Kong. Unsent follow-up drafts, reminder and notification preferences, the model preference, and API keys stay on the device. Signing in on another device does not by itself turn cloud sync on. Details are in the Privacy Policy.</p>
+      <p>You may turn cloud sync off. This device then stops uploading and downloading. The account and the on-device journal both remain. If cloud copies already exist, you may leave the cloud copies in place, or delete the cloud copies. Leaving the cloud copies means a later opt-in merges with them. Deleting the cloud copies removes that account’s cloud journal, profile, today’s hexagram, follow-up, and reflections. The account and the on-device journal remain.</p>
+      <p>You may sign out at any time. Sign-out stops cloud sync on this device. Cloud copies remain with the account, and the journal on this device remains. Signing back in to the same account restores the sync choice you made for that account on this device.</p>
+      <p>Deleting the account removes the Supabase Auth user and all cloud copies. The journal on this device remains unless you delete it in the app or uninstall the app. If you had turned sync off and left the cloud copies in place, deleting the account still removes those copies. The in-app confirmation states that deletion removes the account and its cloud copies, and that the journal on this device remains unless you delete it in the app or uninstall the app.</p>
+      <p>If you use your own OpenRouter or Tavily key, you must also comply with those providers’ terms and are responsible for their charges and usage limits. Sign-in and cloud sync do not upload that key to AskPanda’s servers.</p>
 
       <h2 id="en-t-use">4. Acceptable use</h2>
       <p>You may use the app only for lawful, personal, and non-infringing purposes. You must not:</p>
       <ul>
-        <li>attempt to disrupt, break, or abuse the app, the account service, or third-party APIs you connect;</li>
+        <li>attempt to disrupt, break, or abuse the app, the account service, cloud sync, or third-party APIs you connect;</li>
         <li>use the app to harass others, distribute unlawful content, or commit fraud;</li>
         <li>present the app or its AI output as professional, official, or guaranteed counsel;</li>
         <li>scrape or republish the software, interface, or non-public parts of the app without permission.</li>
@@ -142,13 +148,13 @@
       <p>The operator may suspend or terminate an account, or stop providing the app, where it is reasonable to do so, including if you breach these terms or if law or platform rules require it.</p>
 
       <h2 id="en-t-availability">5. Availability and third-party services</h2>
-      <p>The app is provided “as is” and “as available.” Features may change, pause, or stop, including parts that depend on your own keys, network access, or third parties such as OpenRouter, Tavily, Open-Meteo, Supabase, Google, Apple, and the App Store. The operator does not guarantee that those services will remain available and is not responsible for their downtime, policy changes, or handling of content.</p>
-      <p>Context planning, news, and weather run only when that reading’s plan and your settings (including keys and permissions) allow them. Casting still works on the device when no key is stored.</p>
+      <p>The app is provided “as is” and “as available.” Features may change, pause, or stop, including parts that depend on your own keys, network access, or third parties such as OpenRouter, Tavily, Open-Meteo, Supabase, Google, Apple, and the App Store. When you turn cloud sync on, sync depends on the Supabase project named askpanda. The operator does not guarantee that those services will remain available and is not responsible for their downtime, policy changes, or handling of content.</p>
+      <p>Context planning, news, and weather run only when that reading’s plan and your settings (including keys and permissions) allow them. Casting still works on the device when no key is stored. While you are signed out, or while cloud sync is off, the journal stays on the device.</p>
 
       <h2 id="en-t-ip">6. Intellectual property</h2>
       <p><strong>Classical text.</strong> The classical Chinese Zhouyi judgments and line texts in the app are ancient works in the public domain. Some English judgments use James Legge’s public-domain translation in <em>The Sacred Books of the East</em>, Volume XVI (1882). The app does not include the Wilhelm/Baynes translation. Remaining short English glosses are original explanations written for this project and are not a substitute for that copyrighted translation.</p>
       <p><strong>App software and interface.</strong> The AskPanda software, interface design, arrangement of copy, today’s-hexagram and share-card presentation, mascot, and typographic design are owned by the operator or its licensors. Except for fair dealing or other uses the law allows, and except for public-domain text, you may not copy or sublicense the app itself without permission.</p>
-      <p>You retain your rights in your own inputs, such as questions and journal notes. You grant the operator, and the processors you choose to connect, permission to handle that content as needed to provide the interpretation or account features you request, as described in the Privacy Policy.</p>
+      <p>You retain your rights in your own inputs, such as questions and journal notes. You grant the operator, and the processors the operator engages to provide the cloud sync or account features you turn on, permission to handle that content as described in the Privacy Policy. If you connect a third party with your own API key for an interpretation, that processor handles what you send under its own terms.</p>
 
       <h2 id="en-t-liability">7. Limitation of liability</h2>
       <p>To the fullest extent permitted by applicable law, the app and related readings are provided as is, without express or implied warranties, including merchantability, fitness for a particular purpose, and non-infringement. The operator does not warrant that I Ching or AI output is accurate, complete, timely, or suitable for any purpose.</p>
