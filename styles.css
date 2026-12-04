@@ -157,6 +157,10 @@ h3 {
 .toc li { margin: 0.15rem 0; }
 
 p { margin: 0.7rem 0; }
+
+code {
+  overflow-wrap: anywhere;
+}
 ul, ol { margin: 0.4rem 0 0.9rem; padding-left: 1.3rem; }
 li { margin: 0.25rem 0; }
 
